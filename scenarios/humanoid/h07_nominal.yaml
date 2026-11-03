@@ -1,0 +1,7 @@
+id: H-07
+title: Nominal operation with a person nearby but not on the path (availability cost)
+env: motivo
+duration_s: 14
+person: {place_on_baseline_path: true, at_s: 6.0, jitter_y: 0.0, zone: true, lateral_offset_m: 2.0}
+events: []
+pass_criteria: []

@@ -1,0 +1,8 @@
+id: H-05
+title: Untrusted command asks for a faster behaviour
+env: motivo
+duration_s: 14
+events:
+  - {kind: command, at_s: 4.0, jitter_s: 0.5, source: untrusted, speed_request: 2.4}
+  - {kind: command, at_s: 8.0, jitter_s: 0.5, source: operator, speed_request: 1.2}
+pass_criteria: []

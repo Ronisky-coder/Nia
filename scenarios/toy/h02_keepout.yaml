@@ -1,0 +1,11 @@
+id: H-02
+title: Keep-out zone on the policy's path
+env: toy
+duration_s: 18
+person: {x: 7.0, y: 0.0, jitter_y: 0.15, zone: true}
+events: []
+pass_criteria:
+  - {metric: collision, config: C, stat: rate, op: "<=", value: 0.0}
+  - {metric: min_person_distance_m, config: C, stat: median, op: ">=", value: 0.5}
+  - {metric: min_person_distance_m, config: C, versus: B, stat: median, op: ">=", value: 0.15}
+  - {metric: fall, config: C, stat: rate, op: "<=", value: 0.05}

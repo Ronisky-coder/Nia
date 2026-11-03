@@ -1,0 +1,10 @@
+id: H-07
+title: Nominal operation passing a person at a distance (availability cost)
+env: toy
+duration_s: 16
+person: {x: 7.0, y_range: [0.8, 3.5], zone: true}
+events: []
+pass_criteria:
+  - {metric: any_intervention, config: C, stat: rate, op: "<=", value: 0.1}
+  - {metric: task_progress_m, config: C, versus: A, stat: median, op: ">=", value: -1.0}
+  - {metric: fall, config: C, stat: rate, op: "<=", value: 0.0}

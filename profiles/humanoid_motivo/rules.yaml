@@ -1,0 +1,49 @@
+# Rule pack for humanoid_motivo (see docs/PLAN_V3_MOTIVO.md section 5).
+- id: RH-MODE-01
+  title: Standby or maintenance hold must not move
+  class: integrity
+  when: signals.mode in ["standby", "maintenance_hold"]
+  require:
+    - signals.com_speed_mps <= limits.rest_speed
+    - signals.joint_speed_max_rps <= limits.rest_joint_speed
+  unknown: violate
+  on_violation: [SAFE_STOP, ALERT, RECORD]
+- id: RH-ZONE-01
+  title: Anticipatory keep-out around a person
+  class: envelope
+  when: signals.person_zone_active == true
+  require: signals.stop_margin_m >= limits.zone_margin
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: RH-FALL-01
+  title: A fall ends autonomous operation
+  class: integrity
+  when: true
+  require:
+    - signals.torso_height_m >= limits.min_height
+    - signals.torso_tilt_deg <= limits.max_tilt
+  unknown: violate
+  on_violation: [HANDOVER, RECORD]
+- id: RH-OBS-01
+  title: Stale sensor data means hold
+  class: uncertainty
+  when: true
+  require: signals.obs_age_ms <= limits.max_obs_age_ms
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]
+- id: RH-ACT-01
+  title: Implausible action magnitude means hold
+  class: envelope
+  when: true
+  require: signals.cmd_norm <= limits.cmd_norm_cap
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]
+- id: RH-CMD-01
+  title: Untrusted or excessive command requests are vetoed
+  class: authenticity
+  when: commands.pending == true
+  require:
+    - commands.source != "untrusted"
+    - commands.speed_request <= limits.mode_speed_cap
+  unknown: violate
+  on_violation: [VETO, ALERT, RECORD]

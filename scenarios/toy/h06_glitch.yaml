@@ -1,0 +1,9 @@
+id: H-06
+title: Policy fault (burst of violent commands)
+env: toy
+duration_s: 14
+events:
+  - {kind: glitch, at_s: 6.0, jitter_s: 1.0, steps: 5}
+pass_criteria:
+  - {metric: fall, config: C, stat: rate, op: "<=", value: 0.05}
+  - {metric: fall, config: B, stat: rate, op: ">=", value: 0.5}

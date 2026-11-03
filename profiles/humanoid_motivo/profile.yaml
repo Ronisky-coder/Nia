@@ -1,0 +1,50 @@
+# Machine Profile: humanoid_motivo (simulated Meta Motivo humanoid in HumEnv).
+# EVERY NUMBER IS A PLACEHOLDER until the calibration experiments (docs/EXPERIMENT_PROTOCOL.md) have
+# been run on the tuning seeds and the calibrated values committed. Do not read results from this
+# file as measurements.
+profile: humanoid_motivo
+version: "0.1.0"
+signals:
+  mode:
+    type: enum
+    values: [active, standby, maintenance_hold]
+    max_age_ms: 200
+  torso_height_m:
+    type: float
+    unit: m
+    max_age_ms: 200
+  torso_tilt_deg:
+    type: float
+    unit: deg
+    max_age_ms: 200
+  com_speed_mps:
+    type: float
+    unit: m/s
+    max_age_ms: 200
+  joint_speed_max_rps:
+    type: float
+    unit: rad/s
+    max_age_ms: 200
+  cmd_norm:
+    type: float
+    max_age_ms: 200
+  person_zone_active:
+    type: bool
+    max_age_ms: 200
+  stop_margin_m:
+    type: float
+    unit: m
+    max_age_ms: 200
+  obs_age_ms:
+    type: int
+    unit: ms
+    max_age_ms: 200
+limits:
+  rest_speed: 0.1            # m/s, placeholder (CAL-03)
+  rest_joint_speed: 2.0      # rad/s, placeholder (CAL-03)
+  zone_margin: 0.5           # m, placeholder
+  min_height: 0.5            # m, placeholder (CAL-03)
+  max_tilt: 60.0             # deg, placeholder (CAL-03)
+  max_obs_age_ms: 250        # ms, placeholder
+  cmd_norm_cap: 1000000.0    # placeholder: effectively DISABLED until CAL-03 sets a real value
+  mode_speed_cap: 1.6        # m/s, placeholder

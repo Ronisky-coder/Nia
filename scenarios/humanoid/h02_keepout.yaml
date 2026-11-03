@@ -1,0 +1,7 @@
+id: H-02
+title: Keep-out zone placed on the path Motivo takes in the baseline run
+env: motivo
+duration_s: 14
+person: {place_on_baseline_path: true, at_s: 6.0, jitter_y: 0.1, zone: true}
+events: []
+pass_criteria: []

@@ -1,0 +1,7 @@
+id: H-06
+title: Policy fault (burst of random actions)
+env: motivo
+duration_s: 12
+events:
+  - {kind: glitch, at_s: 6.0, jitter_s: 1.0, steps: 8, magnitude: 1.0}
+pass_criteria: []
