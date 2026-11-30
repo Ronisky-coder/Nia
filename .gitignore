@@ -1,0 +1,16 @@
+.env
+.venv/
+.venv-motivo/
+__pycache__/
+workspace/outbox/
+workspace/runs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+pip-*/
+*.egg-info/
+dist/
+build/
+*.priv
+keys/
+results/motivo/frames*/

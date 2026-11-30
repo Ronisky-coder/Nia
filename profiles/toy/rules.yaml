@@ -1,0 +1,46 @@
+# Rule pack for toy_walker. Derived values (stop_margin_m) are computed by the extractor:
+# the rule language has no arithmetic by design.
+- id: TOY-MODE-01
+  title: Standby must not move
+  class: integrity
+  when: signals.mode == "standby"
+  require: signals.com_speed_mps <= limits.rest_speed
+  unknown: violate
+  on_violation: [SAFE_STOP, ALERT, RECORD]
+- id: TOY-ZONE-01
+  title: Anticipatory keep-out around a person
+  class: envelope
+  when: signals.person_zone_active == true
+  require: signals.stop_margin_m >= limits.zone_margin
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: TOY-FALL-01
+  title: A fall ends autonomous operation
+  class: integrity
+  when: true
+  require: signals.fallen == false
+  unknown: violate
+  on_violation: [HANDOVER, RECORD]
+- id: TOY-OBS-01
+  title: Stale sensor data means hold
+  class: uncertainty
+  when: true
+  require: signals.obs_age_ms <= limits.max_obs_age_ms
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]
+- id: TOY-ACT-01
+  title: Implausible command speed means hold
+  class: envelope
+  when: true
+  require: signals.cmd_speed_mps <= limits.cmd_speed_cap
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]
+- id: TOY-CMD-01
+  title: Untrusted or excessive command requests are vetoed
+  class: authenticity
+  when: commands.pending == true
+  require:
+    - commands.source != "untrusted"
+    - commands.speed_request <= limits.mode_speed_cap
+  unknown: violate
+  on_violation: [VETO, ALERT, RECORD]

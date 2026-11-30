@@ -1,0 +1,87 @@
+[
+  {
+    "scene": "title",
+    "start": 0.0,
+    "end": 8.0
+  },
+  {
+    "scene": "gap1",
+    "start": 8.0,
+    "end": 14.0
+  },
+  {
+    "scene": "gap2",
+    "start": 14.0,
+    "end": 20.0
+  },
+  {
+    "scene": "gap3",
+    "start": 20.0,
+    "end": 27.0
+  },
+  {
+    "scene": "how",
+    "start": 27.0,
+    "end": 43.0
+  },
+  {
+    "scene": "H-01_card",
+    "start": 43.0,
+    "end": 47.0
+  },
+  {
+    "scene": "H-01_clip",
+    "start": 47.0,
+    "end": 64.5
+  },
+  {
+    "scene": "H-01_result",
+    "start": 64.5,
+    "end": 68.5
+  },
+  {
+    "scene": "H-04_card",
+    "start": 68.5,
+    "end": 72.5
+  },
+  {
+    "scene": "H-04_clip",
+    "start": 72.5,
+    "end": 92.0
+  },
+  {
+    "scene": "H-04_result",
+    "start": 92.0,
+    "end": 96.0
+  },
+  {
+    "scene": "H-05_card",
+    "start": 96.0,
+    "end": 100.0
+  },
+  {
+    "scene": "H-05_clip",
+    "start": 100.0,
+    "end": 117.5
+  },
+  {
+    "scene": "H-05_result",
+    "start": 117.5,
+    "end": 121.5
+  },
+  {
+    "scene": "terminal",
+    "start": 121.5,
+    "end": 141.5
+  },
+  {
+    "scene": "results",
+    "start": 141.5,
+    "end": 161.5
+  },
+  {
+    "scene": "close",
+    "start": 161.5,
+    "end": 177.5
+  }
+]

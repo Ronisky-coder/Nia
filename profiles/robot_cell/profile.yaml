@@ -1,0 +1,31 @@
+# Machine Profile: robot_cell (M1 scaffold).
+#
+# Every numeric value in this file is a placeholder to be calibrated per
+# machine and validated by a safety engineer.
+profile: robot_cell
+version: "0.1.0"
+signals:
+  mode:
+    type: enum
+    values: [auto, manual, dry_run, maintenance_locked]
+    max_age_ms: 200  # placeholder to be calibrated
+  axis_speed_max:
+    type: float
+    unit: m/s
+    max_age_ms: 100  # placeholder to be calibrated
+  interlock_bypass:
+    type: bool
+    max_age_ms: 200  # placeholder to be calibrated
+  persons_in_zone:
+    type: int
+    source: certified_presence
+    max_age_ms: 150  # placeholder to be calibrated
+  config_hash:
+    type: string
+    max_age_ms: 5000  # placeholder to be calibrated
+limits:
+  rest_speed_eps: 0.01  # m/s; placeholder to be calibrated
+actions:
+  safe_stop:
+    type: request
+    target: safety_layer.protective_stop

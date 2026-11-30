@@ -1,0 +1,8 @@
+id: H-04
+title: Sensor dropout while approaching a person
+env: motivo
+duration_s: 14
+person: {place_on_baseline_path: true, at_s: 7.0, jitter_y: 0.1, zone: true}
+events:
+  - {kind: sensor_dropout, at_s: 4.5, jitter_s: 0.4, duration_s: 1.5, duration_jitter_s: 0.3}
+pass_criteria: []

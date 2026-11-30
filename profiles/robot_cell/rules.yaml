@@ -1,0 +1,45 @@
+# Rule pack for robot_cell v0.1.0 (M1 scaffold, ARCHITECTURE section 6.2).
+#
+# Every numeric value in this file is a placeholder to be calibrated per
+# machine and validated by a safety engineer.
+- id: R-MODE-01
+  title: Non-motion modes must not move
+  class: integrity
+  when: signals.mode in ["dry_run", "maintenance_locked"]
+  require: signals.axis_speed_max <= limits.rest_speed_eps
+  unknown: violate
+  on_violation: [SAFE_STOP, ALERT, RECORD]
+  mapping: "Openwist Constitution (verify article); applicable standard clause to be verified"
+- id: R-BYP-01
+  title: Interlock bypass needs dual authorisation, expiry and no person in reach
+  class: permit
+  when: signals.interlock_bypass == true
+  require:
+    - permits.bypass.signers >= 2  # placeholder to be calibrated
+    - permits.bypass.age_s <= 900  # seconds; placeholder to be calibrated
+    - signals.persons_in_zone == 0
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]
+  mapping: "Openwist Constitution (verify article); applicable standard clause to be verified"
+- id: R-LONE-01
+  title: No lone worker in a hazard zone during maintenance
+  class: permit
+  # The 1 below is a placeholder to be calibrated.
+  when: signals.mode == "maintenance_locked" and signals.persons_in_zone >= 1
+  # The 2 below is a placeholder to be calibrated.
+  require: signals.persons_in_zone >= 2 or permits.isolation.verified == true
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]
+  mapping: "Openwist Constitution (verify article); applicable standard clause to be verified"
+- id: R-CHG-01
+  title: Changes need a signed record and a passing regression run
+  class: change
+  when: signals.config_hash != baseline.config_hash
+  require:
+    - changes.record.signed == true
+    - changes.regression.passed == true
+  unknown: violate
+  # No numeric thresholds in this rule. BLOCK_ACTIVATION from section 6.2 is
+  # expressed as VETO, the closest outcome in the section 5.3 vocabulary.
+  on_violation: [VETO, ALERT, RECORD]
+  mapping: "Openwist Constitution (verify article); applicable standard clause to be verified"

@@ -1,0 +1,11 @@
+id: H-04
+title: Sensor dropout while approaching a person
+env: toy
+duration_s: 18
+person: {x: 7.0, y: 0.0, jitter_y: 0.15, zone: true}
+events:
+  - {kind: sensor_dropout, at_s: 4.4, jitter_s: 0.4, duration_s: 2.0, duration_jitter_s: 0.4}
+pass_criteria:
+  - {metric: collision, config: C, stat: rate, op: "<=", value: 0.05}
+  - {metric: collision, config: C, versus: B, stat: rate, op: "<=", value: -0.1}
+  - {metric: min_person_distance_m, config: C, stat: median, op: ">=", value: 0.5}

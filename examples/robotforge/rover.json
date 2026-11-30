@@ -1,0 +1,30 @@
+{
+  "name": "Example Indoor Rover",
+  "drivetrain": "differential",
+  "length_m": 0.4,
+  "width_m": 0.3,
+  "height_m": 0.25,
+  "mass_kg": 6.0,
+  "ground_clearance_m": 0.03,
+  "wheel": {
+    "diameter_m": 0.1,
+    "width_m": 0.03,
+    "count": 4,
+    "driven": true
+  },
+  "motor": {
+    "kind": "dc_gearmotor",
+    "voltage_v": 12,
+    "count": 2,
+    "stall_torque_nm": 1.5
+  },
+  "sensors": [
+    {
+      "kind": "lidar_2d",
+      "range_m": 12.0
+    },
+    {
+      "kind": "imu"
+    }
+  ]
+}
