@@ -1,0 +1,19 @@
+# Derived signals for the arm template. Raw names expected from the replay config:
+#   jv0..jv6 (commanded joint velocities, rad/s), ee_vx, ee_vy, ee_vz (end-effector linear velocity, m/s),
+#   grip (gripper command, 0 to 1). Units are not checked automatically.
+derived:
+  ee_speed_mps:
+    expr: "norm(ee_vx, ee_vy, ee_vz)"
+    unit: m/s
+  joint_vel_max_rps:
+    expr: "max(abs(jv0), abs(jv1), abs(jv2), abs(jv3), abs(jv4), abs(jv5), abs(jv6))"
+    unit: rad/s
+  joint_acc_max_rps2:
+    expr: "max(abs(rate(jv0)), abs(rate(jv1)), abs(rate(jv2)), abs(rate(jv3)), abs(rate(jv4)), abs(rate(jv5)), abs(rate(jv6)))"
+    unit: rad/s^2
+  cmd_jump_max_rps:
+    expr: "max(abs(diff(jv0)), abs(diff(jv1)), abs(diff(jv2)), abs(diff(jv3)), abs(diff(jv4)), abs(diff(jv5)), abs(diff(jv6)))"
+    unit: rad/s
+  gripper_rate_per_s:
+    expr: "abs(rate(grip))"
+    unit: 1/s

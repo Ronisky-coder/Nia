@@ -1,0 +1,78 @@
+# Rule pack for the arm template. Rules needing signals your data lacks are reported NOT CHECKED by `nia replay`.
+- id: RA-EE-SPEED-MPS-TYP
+  title: End-effector speed above the typical envelope
+  class: envelope
+  when: "true"
+  require: signals.ee_speed_mps <= limits.typical_ee_speed_mps
+  unknown: violate
+  on_violation: [ALERT, RECORD]
+- id: RA-EE-SPEED-MPS-HARD
+  title: End-effector speed above the hard limit
+  class: envelope
+  when: "true"
+  require: signals.ee_speed_mps <= limits.hard_ee_speed_mps
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: RA-JOINT-VEL-MAX-RPS-TYP
+  title: Largest joint velocity above the typical envelope
+  class: envelope
+  when: "true"
+  require: signals.joint_vel_max_rps <= limits.typical_joint_vel_max_rps
+  unknown: violate
+  on_violation: [ALERT, RECORD]
+- id: RA-JOINT-VEL-MAX-RPS-HARD
+  title: Largest joint velocity above the hard limit
+  class: envelope
+  when: "true"
+  require: signals.joint_vel_max_rps <= limits.hard_joint_vel_max_rps
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: RA-JOINT-ACC-MAX-RPS2-TYP
+  title: Largest joint acceleration above the typical envelope
+  class: envelope
+  when: "true"
+  require: signals.joint_acc_max_rps2 <= limits.typical_joint_acc_max_rps2
+  unknown: violate
+  on_violation: [ALERT, RECORD]
+- id: RA-JOINT-ACC-MAX-RPS2-HARD
+  title: Largest joint acceleration above the hard limit
+  class: envelope
+  when: "true"
+  require: signals.joint_acc_max_rps2 <= limits.hard_joint_acc_max_rps2
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: RA-CMD-JUMP-MAX-RPS-TYP
+  title: Largest jump in a joint velocity command above the typical envelope
+  class: envelope
+  when: "true"
+  require: signals.cmd_jump_max_rps <= limits.typical_cmd_jump_max_rps
+  unknown: violate
+  on_violation: [ALERT, RECORD]
+- id: RA-CMD-JUMP-MAX-RPS-HARD
+  title: Largest jump in a joint velocity command above the hard limit
+  class: envelope
+  when: "true"
+  require: signals.cmd_jump_max_rps <= limits.hard_cmd_jump_max_rps
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: RA-GRIPPER-RATE-PER-S-TYP
+  title: Gripper command rate above the typical envelope
+  class: envelope
+  when: "true"
+  require: signals.gripper_rate_per_s <= limits.typical_gripper_rate_per_s
+  unknown: violate
+  on_violation: [ALERT, RECORD]
+- id: RA-GRIPPER-RATE-PER-S-HARD
+  title: Gripper command rate above the hard limit
+  class: envelope
+  when: "true"
+  require: signals.gripper_rate_per_s <= limits.hard_gripper_rate_per_s
+  unknown: violate
+  on_violation: [HOLD, RECORD]
+- id: RA-OBS-01
+  title: Stale sensor data means hold
+  class: uncertainty
+  when: "true"
+  require: signals.obs_age_ms <= limits.max_obs_age_ms
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]

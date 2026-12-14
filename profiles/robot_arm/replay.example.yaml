@@ -1,0 +1,19 @@
+# EXAMPLE replay config for a LeRobotDataset v3-style table of teleoperated arm episodes.
+# Column names follow the public DROID tables as described in the LeRobot and DROID documentation:
+# CHECK THEM against your own tables (and whether the gripper column is a list or a scalar) before use.
+format: parquet               # needs: pip install pyarrow
+files: ["data/**/*.parquet"]  # relative to this file
+episode: episode_index
+time: {column: timestamp, unit: s}
+signals:
+  jv0: {column: action.joint_velocity, index: 0}
+  jv1: {column: action.joint_velocity, index: 1}
+  jv2: {column: action.joint_velocity, index: 2}
+  jv3: {column: action.joint_velocity, index: 3}
+  jv4: {column: action.joint_velocity, index: 4}
+  jv5: {column: action.joint_velocity, index: 5}
+  jv6: {column: action.joint_velocity, index: 6}
+  ee_vx: {column: action.cartesian_velocity, index: 0}
+  ee_vy: {column: action.cartesian_velocity, index: 1}
+  ee_vz: {column: action.cartesian_velocity, index: 2}
+  grip: {column: action.gripper_position, index: 0}

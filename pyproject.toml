@@ -27,6 +27,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+data = ["pyarrow>=15"]
 viz = ["pillow>=10"]
 advisor = ["openai>=1.40"]
 dev = [
@@ -79,5 +80,5 @@ warn_return_any = false
 
 [[tool.mypy.overrides]]
 # Optional dependencies (installed only if you use the advisor or the video tools).
-module = ["openai", "openai.*", "matplotlib", "matplotlib.*", "dotenv", "dotenv.*"]
+module = ["openai", "openai.*", "matplotlib", "matplotlib.*", "dotenv", "dotenv.*", "pyarrow", "pyarrow.*"]
 ignore_missing_imports = true

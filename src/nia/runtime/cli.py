@@ -179,5 +179,14 @@ def compose(
     typer.echo(f"wrote {out} ({n} frames)")
 
 
+def _wire_data_commands() -> None:
+    from nia.runtime.data_cli import register
+
+    register(app)
+
+
+_wire_data_commands()
+
+
 if __name__ == "__main__":
     app()

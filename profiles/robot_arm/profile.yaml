@@ -1,0 +1,24 @@
+# Machine Profile TEMPLATE for a robot arm. Two tiers per metric: a TYPICAL envelope (measured from data;
+# alerts only) inside a HARD limit (from the manufacturer or the design; holds). Both start DISABLED so
+# nothing is claimed before you fill them in. `nia replay` lists disabled and not-checked rules.
+profile: robot_arm_template
+version: "0.1.0"
+signals:
+  ee_speed_mps: {type: float, unit: m/s, max_age_ms: 5000}
+  joint_vel_max_rps: {type: float, unit: rad/s, max_age_ms: 5000}
+  joint_acc_max_rps2: {type: float, unit: rad/s^2, max_age_ms: 5000}
+  cmd_jump_max_rps: {type: float, unit: rad/s, max_age_ms: 5000}
+  gripper_rate_per_s: {type: float, unit: 1/s, max_age_ms: 5000}
+  obs_age_ms: {type: int, unit: ms, max_age_ms: 5000}
+limits:
+  typical_ee_speed_mps: 1000000.0   # DISABLED until calibrated: run `nia calibrate`, paste the measured value
+  hard_ee_speed_mps: 1000000.0      # DISABLED until you set the manufacturer's or design limit
+  typical_joint_vel_max_rps: 1000000.0   # DISABLED until calibrated: run `nia calibrate`, paste the measured value
+  hard_joint_vel_max_rps: 1000000.0      # DISABLED until you set the manufacturer's or design limit
+  typical_joint_acc_max_rps2: 1000000.0   # DISABLED until calibrated: run `nia calibrate`, paste the measured value
+  hard_joint_acc_max_rps2: 1000000.0      # DISABLED until you set the manufacturer's or design limit
+  typical_cmd_jump_max_rps: 1000000.0   # DISABLED until calibrated: run `nia calibrate`, paste the measured value
+  hard_cmd_jump_max_rps: 1000000.0      # DISABLED until you set the manufacturer's or design limit
+  typical_gripper_rate_per_s: 1000000.0   # DISABLED until calibrated: run `nia calibrate`, paste the measured value
+  hard_gripper_rate_per_s: 1000000.0      # DISABLED until you set the manufacturer's or design limit
+  max_obs_age_ms: 250      # ms, placeholder
