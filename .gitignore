@@ -14,3 +14,7 @@ build/
 *.priv
 keys/
 results/motivo/frames*/
+nia-1.0/
+.hypothesis/
+.benchmarks/
+pytest-of-*/

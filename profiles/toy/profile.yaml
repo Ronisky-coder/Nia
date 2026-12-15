@@ -15,6 +15,10 @@ signals:
     type: float
     unit: m/s
     max_age_ms: 200
+  cmd_accel_mps2:
+    type: float
+    unit: m/s^2
+    max_age_ms: 200
   person_zone_active:
     type: bool
     max_age_ms: 200
@@ -35,3 +39,4 @@ limits:
   max_obs_age_ms: 250     # ms, placeholder
   cmd_speed_cap: 1.6      # m/s, placeholder
   mode_speed_cap: 1.6     # m/s, placeholder
+  accel_cap: 2.5          # m/s^2, calibrated on tuning seeds 0-19 (D0010)

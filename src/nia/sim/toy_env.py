@@ -160,13 +160,16 @@ class ToyExtractor:
             ux, uy = float(action[0]), float(action[1])
             cmd = math.hypot(ux, uy)
             closing_cmd = max(0.0, ux * ex + uy * ey)
+            # Judge the PROPOSED action: the acceleration it asks for, not just its size.
+            cmd_accel = math.hypot(ux - env.vx, uy - env.vy) / TAU_V
         else:
-            cmd, closing_cmd = 0.0, 0.0
+            cmd, closing_cmd, cmd_accel = 0.0, 0.0, 0.0
         stop_distance = max(closing_now, closing_cmd) * TAU_STOP_EST
         return {
             "mode": env.mode,
             "com_speed_mps": speed,
             "cmd_speed_mps": cmd,
+            "cmd_accel_mps2": cmd_accel,
             "person_zone_active": env.person_zone_active,
             "stop_margin_m": dist - stop_distance,
             "obs_age_ms": int(info.get("obs_age_ms", 0)),

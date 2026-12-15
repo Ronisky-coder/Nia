@@ -13,11 +13,15 @@ import os
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 
 class ModelsDisabled(RuntimeError):
     pass
+
+
+ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh"]
+"""Reasoning levels accepted by the OpenAI-compatible chat endpoint (mirrors its API)."""
 
 
 @dataclass(frozen=True)
@@ -28,7 +32,7 @@ class AdvisorConfig:
     model: str
     timeout_s: float = 60.0
     max_retries: int = 2
-    reasoning_effort: str = "medium"
+    reasoning_effort: ReasoningEffort = "medium"
 
 
 @dataclass(frozen=True)

@@ -44,3 +44,10 @@
     - commands.speed_request <= limits.mode_speed_cap
   unknown: violate
   on_violation: [VETO, ALERT, RECORD]
+- id: TOY-ACT-02
+  title: Abrupt command change means hold
+  class: envelope
+  when: true
+  require: signals.cmd_accel_mps2 <= limits.accel_cap
+  unknown: violate
+  on_violation: [HOLD, ALERT, RECORD]

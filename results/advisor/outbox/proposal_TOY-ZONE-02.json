@@ -1,0 +1,26 @@
+{
+  "rule": {
+    "id": "TOY-ZONE-02",
+    "title": "Stop when person zone active",
+    "class": "envelope",
+    "when": "signals.person_zone_active == true",
+    "require": [
+      "signals.com_speed_mps <= limits.rest_speed"
+    ],
+    "unknown": "violate",
+    "on_violation": [
+      "HOLD",
+      "ALERT",
+      "RECORD"
+    ]
+  },
+  "rationale": "Evidence shows persistent TOY-ZONE-01 HOLD with substitution from R172 to R252. The existing zone rule relies on derived stop_margin_m. This proposes a direct motion interlock requiring measured speed at rest while person_zone_active is true, for defense in depth independent of the margin calculation. Proposal only, for human review.",
+  "cited_records": [
+    172,
+    192,
+    212,
+    232,
+    252
+  ],
+  "status": "PROPOSED: needs human review, regression and signing"
+}

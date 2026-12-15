@@ -11,16 +11,24 @@ Built by [Openwist](https://openwist.com) during the Meta Global AI Developer Ha
 ## In 30 seconds
 
 - **What it is:** a software layer between a learned robot policy and the robot that checks mode, state, commands and data against rules, and can only make the machine safer (pass, substitute a fallback, or hand over). It writes signed, tamper-evident evidence.
-- **What it caught (toy environment, 100 held-out runs each):** after a declared-standby mismatch the robot was stopped in 1.8 s, where without Nia it kept walking for 8.2 s until it reached its target; contact after a sensor dropout fell from 84% to 0%; falls after an untrusted unsafe command fell from 100% to 0%; overhead 0.19 ms p99 per step.
-- **What it did not catch:** 4% of policy-fault runs still fall (see Evidence).
+- **What it caught (toy environment, 100 held-out runs each):** after a declared-standby mismatch the robot was stopped in 1.8 s, where without Nia it kept walking for 8.2 s until it reached its target; contact after a sensor dropout fell from 84% to 0%; falls after an untrusted unsafe command fell from 100% to 0%; overhead 0.19 ms p99 per step in nominal runs (H-07 first run; 0.16-0.26 ms across scenarios; 0.46 ms re-measured in the second run).
+- **What it did not catch (first run):** 4% of policy-fault runs still fall; the second run with TOY-ACT-02 brings H-06 to 0% (see Evidence).
 - **What is still pending:** results on Meta Motivo (the humanoid test subject). The glue is written and tested against a fake humanoid; the real run is the next step.
-- **Watch it:** `video/Nia_demo_3min.mp4` (3 minutes, built from the real traces, no scripted values).
+- **Watch it:** `video/Nia_demo_3min_narrated.mp4` (3 minutes, synthetic voice-over; silent cut: `video/Nia_demo_3min.mp4`; built from the real traces, no scripted values).
+
+## Install
+
+```powershell
+pip install nia-safety
+```
+
+Release 0.1.0 is live at https://pypi.org/project/nia-safety/.
 
 ## Verify it yourself
 
 ```powershell
 pip install -e ".[dev]"
-python scripts/dev.py check                     # lint, types, 191 tests
+python scripts/dev.py check                     # lint, types, 175 tests
 nia eval scenarios/toy --seeds 100-199 --out results/check --split evaluation
 nia report results/check                        # compare with results/evaluation/SUMMARY.md
 nia keygen --out ..\nia-keys                    # keep keys outside the repo
@@ -106,12 +114,13 @@ Evidence log tools: `nia keygen --out <folder outside the repo>`, `nia verify-lo
 | H-06 policy fault (violent commands): falls | 96% | 4% |
 | H-07 nominal pass at a distance: episodes with an intervention | n/a | 0% (progress 12.3 m vs 12.3 m alone) |
 
-Nia overhead in the toy runs: median 0.09 ms and p99 0.19 ms per step (Python, one laptop-class CPU; a target to re-measure on your hardware).
+Nia overhead in the toy runs (config C medians from `results/evaluation/H-*.json`): step-time median 0.09 ms and p99 0.19 ms in the nominal scenario H-07; p99 medians range 0.16 to 0.26 ms across scenarios (Python, one laptop-class CPU; a target to re-measure on your hardware). Re-measured on the second machine (`results/evaluation_v2/`): H-07 p99 0.46 ms.
 
 What the runs also showed, honestly:
 - **Not every fault is caught.** In H-06, 4% of runs still fall: abrupt command reversals that stay under the magnitude cap. A rate-of-change rule is the next fix.
 - **Stopping is not free.** A hold keeps the robot from moving closer, but it stops short of the task. In H-02 both B and C end short of the target by design.
 - **Tests found a real design bug.** Judging only current speed let the robot creep back toward the person after each hold; the extractor now judges the speed the policy is *asking for*.
+- **Second evaluation done.** A fresh held-out run after TOY-ACT-02 (`results/evaluation_v2/`, same seeds 100 to 199) moved H-06 falls from 4% to 0% with H-07 still at 0% episodes with an intervention. At H-05 the rule now shows 100% episodes with an intervention (one brief hold on the turnaround after the accepted operator command) while unsafe commands executed stay at zero. The demo video shows the first run.
 
 **Meta Motivo results: pending.** The calibration and held-out evaluation for the humanoid are run with `examples/motivo` following `docs/EXPERIMENT_PROTOCOL.md`; this section will be updated with numbers from `results/motivo/` only.
 
@@ -130,4 +139,4 @@ Nia is designed to plug into existing and future robots in stages: shadow (read-
 
 ## Licence and provenance
 
-Licence: Apache-2.0 (see `LICENSE`). The Meta Motivo example is separate third-party software under its own non-commercial licence and is not covered by it. Provenance and third-party notices: `NOTICE.md`.
+Licence: Apache-2.0 (see `LICENSE`). Provenance and third-party notices: `NOTICE.md`.
