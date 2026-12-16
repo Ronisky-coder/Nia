@@ -50,3 +50,8 @@ First **L2** result: replay a real recorded arm dataset, calibrate on one half o
 ## How to update
 
 For each release: change the level only when the proof exists and is reproducible; add a log line; never raise a level because something is designed, only because it was run.
+
+## Update (16 December 2026)
+
+- Hackathon-only work merged into main: a second evaluation after the acceleration rule (results/evaluation_v2), a real Muse advisor run with a citation check and a rule proposal (results/advisor), and a test that fails if a README number stops matching results/.
+- To verify: python scripts/dev.py check, then read results/advisor/check.json and results/advisor/report.md.
