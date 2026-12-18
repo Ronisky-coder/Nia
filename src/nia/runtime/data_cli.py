@@ -84,3 +84,23 @@ def register(app: typer.Typer) -> None:
         for name, info in result["signals"].items():
             typer.echo(f"  {name}: {json.dumps(info['thresholds_per_sample'])}")
         typer.echo("wrote " + ", ".join(str(p) for p in paths))
+
+    @app.command("lint")
+    def lint_cmd(
+        pack: Path = typer.Argument(..., help="Profile folder (profile.yaml, rules.yaml, optional derived.yaml)."),
+        json_out: bool = typer.Option(False, "--json", help="Print findings as JSON."),
+        strict: bool = typer.Option(False, help="Treat warnings as failures too."),
+    ) -> None:
+        """Check a profile pack for mistakes. Exit code 1 on errors (and on warnings with --strict)."""
+        from nia.lint import lint_pack, sort_findings
+
+        findings = sort_findings(lint_pack(pack))
+        if json_out:
+            typer.echo(json.dumps([f.as_dict() for f in findings], indent=2))
+        else:
+            for f in findings:
+                typer.echo(f"{f.level:<7} {f.code}  {f.where}: {f.message}")
+            counts = {lv: sum(1 for f in findings if f.level == lv) for lv in ("ERROR", "WARNING", "INFO")}
+            typer.echo(f"{counts['ERROR']} errors, {counts['WARNING']} warnings, {counts['INFO']} notes in {pack}")
+        if any(f.level == "ERROR" for f in findings) or (strict and any(f.level == "WARNING" for f in findings)):
+            raise typer.Exit(code=1)

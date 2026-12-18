@@ -1,5 +1,7 @@
 # Nia
 
+[![ci](https://github.com/Ronisky-coder/Nia/actions/workflows/ci.yml/badge.svg)](https://github.com/Ronisky-coder/Nia/actions/workflows/ci.yml)
+
 **A supervisory safety layer for machines that decide for themselves.** Nia sits between a learned policy and the robot. It checks what the machine is about to do, and what state it is really in, against explicit rules. Under tighten-only authority it can pass the action, substitute a safe fallback, or end the run. Every decision becomes tamper-evident evidence.
 
 Built by [Openwist](https://openwist.com) during the Meta Global AI Developer Hackathon (Startup track, 26 October to 4 November 2026).

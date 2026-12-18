@@ -33,7 +33,7 @@ Purpose: show, honestly and checkably, how Nia is improving. Every claim names t
 | Automated tests | 189 | 231 passing, 1 skipped |
 | Lint and strict type check on real tools | not run | clean (57 source files) |
 | Licence, security policy, contributing guide | none | Apache-2.0, SECURITY.md, CONTRIBUTING.md |
-| Continuous integration | none | written for Windows, macOS and Linux (to be confirmed once pushed) |
+| Continuous integration | none | running on GitHub: green on Windows, macOS and Linux (Python 3.11 to 3.13) as of 16 December 2026 |
 | Results on real recorded robot data | none | none yet |
 | Results on a real robot | none | none yet |
 | Independent review | none | none yet |
