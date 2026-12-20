@@ -104,3 +104,22 @@ def register(app: typer.Typer) -> None:
             typer.echo(f"{counts['ERROR']} errors, {counts['WARNING']} warnings, {counts['INFO']} notes in {pack}")
         if any(f.level == "ERROR" for f in findings) or (strict and any(f.level == "WARNING" for f in findings)):
             raise typer.Exit(code=1)
+
+    @app.command("serve")
+    def serve_cmd(
+        stdio: bool = typer.Option(False, "--stdio", help="Talk JSON lines on standard input and output."),
+    ) -> None:
+        """Run the decision server (protocol nia-stdio/0). See docs/STDIO_PROTOCOL.md."""
+        import sys
+
+        from nia.serve import serve
+
+        if not stdio:
+            typer.echo("error: only --stdio is supported; run: nia serve --stdio", err=True)
+            raise typer.Exit(code=2)
+        utf8 = {"encoding": "utf-8"}
+        for stream, kwargs in ((sys.stdin, utf8), (sys.stdout, {**utf8, "newline": "\n"})):
+            reconfigure = getattr(stream, "reconfigure", None)
+            if callable(reconfigure):
+                reconfigure(**kwargs)
+        raise typer.Exit(code=serve(sys.stdin, sys.stdout))
