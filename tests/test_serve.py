@@ -19,7 +19,7 @@ from nia.runtime.cli import app
 from nia.serve import MAX_LINE, PROTOCOL, Session, handle, serve
 
 ROOT = Path(__file__).resolve().parents[1]
-TOY = str(ROOT / "profiles" / "toy")
+TOY = str(ROOT / "examples" / "stdio" / "demo_pack")   # self-contained: profiles/toy evolves, this does not
 BASE: dict[str, Any] = {"mode": "active", "com_speed_mps": 0.5, "cmd_speed_mps": 0.5, "person_zone_active": False,
                         "stop_margin_m": 3.0, "obs_age_ms": 0, "fallen": False}
 
@@ -68,6 +68,22 @@ def test_stale_data_becomes_unknown_and_fails_closed() -> None:
     assert decide(s, 1000, signals=BASE)["result"]["outcome"] == "ALLOW"
     late = decide(s, 5000)["result"]                                   # nothing new for 4 seconds
     assert late["outcome"] != "ALLOW" and late["unknown_signals"]
+
+
+def test_a_missing_signal_is_named_and_fails_closed(tmp_path: Path) -> None:
+    """A rule whose signal is never sent cannot be satisfied: HOLD, and the unknown signal is listed."""
+    pack = tmp_path / "pack"
+    shutil.copytree(TOY, pack)
+    (pack / "profile.yaml").write_text((pack / "profile.yaml").read_text().replace(
+        "signals:", "signals:\n  cmd_accel_mps2: {type: float, unit: m/s^2, max_age_ms: 200}", 1))
+    (pack / "rules.yaml").write_text((pack / "rules.yaml").read_text() + (
+        "- id: R-ACC\n  title: acceleration\n  class: envelope\n  when: 'true'\n"
+        "  require: signals.cmd_accel_mps2 <= 3.0\n  unknown: violate\n  on_violation: [HOLD, RECORD]\n"))
+    s = Session()
+    call(s, "load", pack=str(pack))
+    res = decide(s, 1000, signals=BASE)["result"]
+    assert res["outcome"] == "HOLD" and res["unknown_signals"] == ["signals.cmd_accel_mps2"]
+    assert decide(s, 1050, signals={"cmd_accel_mps2": 1.0})["result"]["outcome"] == "ALLOW"
 
 
 def test_bad_values_never_become_safe() -> None:

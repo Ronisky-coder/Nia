@@ -5,7 +5,7 @@ A decision server any language can use. Start the process, write one JSON object
 ```powershell
 nia serve --stdio
 ```
-From a shell: `printf '{"id":1,"method":"hello"}\n' | nia serve --stdio`. Working clients: `examples/stdio/client.py` and `examples/stdio/client.mjs` (Node 18 or newer).
+From a shell: `printf '{"id":1,"method":"hello"}\n' | nia serve --stdio`. Working clients: `examples/stdio/client.py` and `examples/stdio/client.mjs` (Node 18 or newer), both using the self-contained `examples/stdio/demo_pack`.
 
 ## What it is, and is not
 

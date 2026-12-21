@@ -1,6 +1,6 @@
 """Minimal Python client for `nia serve --stdio` (protocol nia-stdio/0).
 
-    python examples/stdio/client.py profiles/toy
+    python examples/stdio/client.py [pack-folder]
 
 Any language can do the same: start the process, write one JSON object per line, read one JSON object per line.
 """
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from pathlib import Path
 from typing import Any
 
 
@@ -51,14 +52,15 @@ class NiaClient:
 
 
 def main() -> None:
-    pack = sys.argv[1] if len(sys.argv) > 1 else "profiles/toy"
+    pack = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).parent / "demo_pack")
     client = NiaClient()
     print("hello:", client.request("hello")["protocol"])
     loaded = client.request("load", pack=pack)
     print(f"loaded {loaded['profile']}: {len(loaded['rules'])} rules")
     base = {"mode": "active", "com_speed_mps": 0.5, "cmd_speed_mps": 0.5, "person_zone_active": False,
             "stop_margin_m": 3.0, "obs_age_ms": 0, "fallen": False}
-    print("nominal ->", client.request("decide", now_ms=1000, signals=base)["outcome"])
+    nominal = client.request("decide", now_ms=1000, signals=base)
+    print("nominal ->", nominal["outcome"], nominal["unknown_signals"] or "")
     result = client.request("decide", now_ms=1050, signals={"mode": "standby"})
     print("standby while moving ->", result["outcome"], result["violated_rules"])
     client.close()

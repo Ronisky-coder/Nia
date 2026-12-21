@@ -1,9 +1,10 @@
 // Minimal Node.js client for `nia serve --stdio` (protocol nia-stdio/0). Needs Node 18 or newer.
-//   node examples/stdio/client.mjs profiles/toy
+//   node examples/stdio/client.mjs [pack-folder]
 // Set NIA_PYTHON to the Python that has Nia installed (default: python).
 import { spawn } from "node:child_process";
 import readline from "node:readline";
-import { pathToFileURL } from "node:url";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 export class NiaClient {
   constructor(command = [process.env.NIA_PYTHON || "python", "-m", "nia.runtime.cli", "serve", "--stdio"]) {
@@ -39,14 +40,16 @@ export class NiaClient {
 }
 
 async function main() {
-  const pack = process.argv[2] || "profiles/toy";
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const pack = process.argv[2] || path.join(here, "demo_pack");
   const client = new NiaClient();
   console.log("hello:", (await client.request("hello")).protocol);
   const loaded = await client.request("load", { pack });
   console.log(`loaded ${loaded.profile}: ${loaded.rules.length} rules`);
   const base = { mode: "active", com_speed_mps: 0.5, cmd_speed_mps: 0.5, person_zone_active: false,
                  stop_margin_m: 3.0, obs_age_ms: 0, fallen: false };
-  console.log("nominal ->", (await client.request("decide", { now_ms: 1000, signals: base })).outcome);
+  const nominal = await client.request("decide", { now_ms: 1000, signals: base });
+  console.log("nominal ->", nominal.outcome, nominal.unknown_signals.join(", "));
   const r = await client.request("decide", { now_ms: 1050, signals: { mode: "standby" } });
   console.log("standby while moving ->", r.outcome, JSON.stringify(r.violated_rules));
   await client.close();
